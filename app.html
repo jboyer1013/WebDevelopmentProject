@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dad Joke Generator &amp; Groan-O-Meter</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .top-bar {
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .top-bar a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .app-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 680px;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            text-align: center;
+        }
+        h1 { margin-top: 0; color: #0f172a; font-size: 28px; }
+        .subtitle { color: #64748b; margin-bottom: 24px; font-size: 15px; }
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        select, button {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-primary {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+        }
+        .btn-primary:hover { background-color: #1d4ed8; }
+        .btn-secondary {
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        .btn-secondary:hover { background-color: #e2e8f0; }
+        .joke-box {
+            background-color: #f8fafc;
+            border-left: 5px solid #2563eb;
+            padding: 24px;
+            border-radius: 8px;
+            min-height: 130px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .setup { font-size: 19px; font-weight: 600; color: #1e293b; margin: 0 0 12px 0; }
+        .punchline { font-size: 18px; color: #2563eb; font-weight: 700; margin: 0; }
+        .hidden { display: none; }
+        .groan-section {
+            margin: 20px 0;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .groan-section label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 8px; }
+        input[type="range"] { width: 80%; max-width: 300px; }
+        .favorites-box {
+            margin-top: 28px;
+            text-align: left;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 18px;
+        }
+        .favorites-box h3 { font-size: 16px; margin-bottom: 10px; }
+        .fav-list { list-style: none; padding: 0; margin: 0; }
+        .fav-list li {
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #dc2626;
+            font-size: 13px;
+            padding: 4px 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a href="scratch.html">&larr; Back to Scratch Page</a>
+        <a href="index.html">Professional Résumé &rarr;</a>
+    </div>
+
+    <div class="app-card">
+        <h1>Dad Joke Generator</h1>
+        <p class="subtitle">Pick a category, reveal the punchline, and rate the groan factor.</p>
+
+        <div class="controls">
+            <select id="categorySelect">
+                <option value="all">All Categories</option>
+                <option value="gym">Gym &amp; Fitness</option>
+                <option value="tech">Tech &amp; Data</option>
+                <option value="classic">Classic Dad Puns</option>
+            </select>
+            <button class="btn-primary" onclick="newJoke()">New Joke</button>
+            <button class="btn-secondary" id="revealBtn" onclick="revealPunchline()">Reveal Punchline</button>
+        </div>
+
+        <div class="joke-box">
+            <p class="setup" id="setupText">Click "New Joke" to get started!</p>
+            <p class="punchline hidden" id="punchlineText"></p>
+        </div>
+
+        <div class="controls">
+            <button class="btn-secondary" onclick="saveFavorite()">Save to Favorites</button>
+            <button class="btn-secondary" id="copyBtn" onclick="copyJoke()">Copy Joke</button>
+        </div>
+
+        <div class="groan-section">
+            <label for="groanSlider">Groan-O-Meter: <span id="groanLabel">3 / 5 — Solid Eye Roll</span></label>
+            <input type="range" id="groanSlider" min="1" max="5" value="3" oninput="updateGroan()">
+        </div>
+
+        <div class="favorites-box">
+            <h3>Saved Favorites (<span id="favCount">0</span>)</h3>
+            <ul class="fav-list" id="favList"></ul>
+        </div>
+    </div>
+
+    <script>
+        const jokes = [
+            { cat: "gym", setup: "Why did the barbell break up with the dumbbell?", punchline: "Because it felt like they were just going through the motions!" },
+            { cat: "gym", setup: "What do you call a bear doing squats?", punchline: "Grizzly gains." },
+            { cat: "gym", setup: "Why don't bodybuilders ever tell secrets in the weight room?", punchline: "Because the plates are always listening." },
+            { cat: "gym", setup: "How do you know someone does CrossFit?", punchline: "Don't worry, they'll tell you within ten seconds." },
+            { cat: "tech", setup: "Why did the SQL query walk into a bar?", punchline: "It walked up to two tables and asked, 'Can I join you?'" },
+            { cat: "tech", setup: "Why was the Excel spreadsheet so stressed out?", punchline: "It had too many cells to manage and no space to escape." },
+            { cat: "tech", setup: "How many programmers does it take to change a light bulb?", punchline: "None—that's a hardware problem." },
+            { cat: "classic", setup: "I'm reading a book about anti-gravity.", punchline: "It's impossible to put down!" },
+            { cat: "classic", setup: "Why do fathers take an extra pair of socks when they go golfing?", punchline: "In case they get a hole in one." },
+            { cat: "classic", setup: "What do you call a fake noodle?", punchline: "An impasta." }
+        ];
+
+        let currentJoke = null;
+        let favorites = JSON.parse(localStorage.getItem("dadJokeFavs") || "[]");
+
+        function newJoke() {
+            const selectedCat = document.getElementById("categorySelect").value;
+            const pool = selectedCat === "all" ? jokes : jokes.filter(j => j.cat === selectedCat);
+            let next = pool[Math.floor(Math.random() * pool.length)];
+            if (currentJoke && pool.length > 1 && next.setup === currentJoke.setup) {
+                next = pool[(pool.indexOf(next) + 1) % pool.length];
+            }
+            currentJoke = next;
+            document.getElementById("setupText").textContent = currentJoke.setup;
+            const pEl = document.getElementById("punchlineText");
+            pEl.textContent = currentJoke.punchline;
+            pEl.classList.add("hidden");
+        }
+
+        function revealPunchline() {
+            if (!currentJoke) return;
+            document.getElementById("punchlineText").classList.remove("hidden");
+        }
+
+        function updateGroan() {
+            const val = document.getElementById("groanSlider").value;
+            const labels = {
+                1: "1 / 5 — Actually Funny",
+                2: "2 / 5 — Polite Chuckle",
+                3: "3 / 5 — Solid Eye Roll",
+                4: "4 / 5 — Audible Sigh",
+                5: "5 / 5 — Maximum Dad Energy"
+            };
+            document.getElementById("groanLabel").textContent = labels[val];
+        }
+
+        function saveFavorite() {
+            if (!currentJoke) return;
+            const fullText = `${currentJoke.setup} — ${currentJoke.punchline}`;
+            if (!favorites.includes(fullText)) {
+                favorites.push(fullText);
+                localStorage.setItem("dadJokeFavs", JSON.stringify(favorites));
+                renderFavorites();
+            }
+        }
+
+        function removeFavorite(index) {
+            favorites.splice(index, 1);
+            localStorage.setItem("dadJokeFavs", JSON.stringify(favorites));
+            renderFavorites();
+        }
+
+        function renderFavorites() {
+            const list = document.getElementById("favList");
+            document.getElementById("favCount").textContent = favorites.length;
+            list.innerHTML = "";
+            favorites.forEach((item, idx) => {
+                const li = document.createElement("li");
+                li.innerHTML = `<span>${item}</span><button class="remove-btn" onclick="removeFavorite(${idx})">Remove</button>`;
+                list.appendChild(li);
+            });
+        }
+
+        function copyJoke() {
+            if (!currentJoke) return;
+            const text = `${currentJoke.setup} ${currentJoke.punchline}`;
+            navigator.clipboard.writeText(text);
+            const btn = document.getElementById("copyBtn");
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = "Copy Joke"; }, 1500);
+        }
+
+        renderFavorites();
+        newJoke();
+    </script>
+</body>
+</html>

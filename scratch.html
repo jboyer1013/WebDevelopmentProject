@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Training &amp; Performance</title>
+    <!-- Links your from-scratch stylesheet -->
+    <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body id="top">
+
+    <div class="nav-bar">
+        <a href="index.html">Back to Résumé</a>
+        <a href="#tableau-viz">Jump to Interactive Graph</a>
+        <a href="app.html">Dad Joke Generator App</a>
+    </div>
+
+    <div class="hero-section">
+        <h1>Strength &amp; Weight Training</h1>
+        <p>Building functional strength, muscle hypertrophy, and long-term athletic resilience through progressive overload.</p>
+    </div>
+
+    <div class="content-box">
+        <h2>Core Training Split</h2>
+        <ol>
+            <li>Upper Body Push &amp; Pull
+                <ul>
+                    <li>Incline Dumbbell Bench Press (4 x 8–10)</li>
+                    <li>Weighted Pull-Ups (4 x 8–12)</li>
+                    <li>Overhead Barbell Press (3 x 6–8)</li>
+                </ul>
+            </li>
+            <li>Lower Body Strength
+                <ul>
+                    <li>Barbell Back Squat (4 x 6–8)</li>
+                    <li>Romanian Deadlifts (3 x 8–10)</li>
+                    <li>Standing Calf Raises (3 x 12–15)</li>
+                </ul>
+            </li>
+        </ol>
+
+        <div class="media-block">
+            <h2>Squat Mechanics &amp; Form Breakdown</h2>
+            <div class="video-wrapper">
+                <iframe 
+                    width="560" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/bEv6CCg2BC8" 
+                    title="YouTube video player - How To Squat" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <div id="tableau-viz" class="tableau-container">
+            <h2>Interactive Fitness &amp; Activity Tracker</h2>
+            <p>Click, hover, and filter inside the dashboard below to explore the live Tableau Public data:</p>
+
+            <div class='tableauPlaceholder' id='vizB6MMNQFSG' style='position: relative'>
+                <object class='tableauViz' style='display:none;'>
+                    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                    <param name='embed_code_version' value='3' />
+                    <param name='path' value='shared&#47;B6MMNQFSG' />
+                    <param name='toolbar' value='yes' />
+                    <param name='animate_transition' value='yes' />
+                    <param name='display_static_image' value='yes' />
+                    <param name='display_spinner' value='yes' />
+                    <param name='display_overlay' value='yes' />
+                    <param name='display_count' value='yes' />
+                    <param name='language' value='en-US' />
+                </object>
+            </div>
+            <script type='text/javascript'>
+                var divElement = document.getElementById('vizB6MMNQFSG');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                vizElement.style.width = '100%';
+                vizElement.style.height = '650px';
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+        </div>
+
+        <div class="back-to-top">
+            <a href="#top">Back to Top &uarr;</a>
+        </div>
+    </div>
+
+</body>
+</html>
